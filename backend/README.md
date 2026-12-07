@@ -2,18 +2,18 @@
 
 ## Python
 
-Use Python 3.11 for the backend runtime.
+Use the project root `.venv` with Python 3.11 for the backend runtime.
 
 ## Run
 
 From project root:
 
 ```bash
-# Create a Python 3.11 virtualenv if you do not already have one
+# Create the shared project virtualenv if you do not already have one
 python3.11 -m venv .venv
 
-# Install the reproducible backend dependency set
-.venv/bin/pip install -r backend/requirements.lock.txt
+# Install the full project dependency set
+.venv/bin/pip install -r requirements.txt
 
 # Start server (from project root)
 .venv/bin/python backend/run.py
@@ -35,6 +35,10 @@ For a lighter local smoke run without catch-up jobs or the scheduler:
 cd backend
 STARTUP_CATCHUP_MODE=skip START_LOCAL_SCHEDULER_ON_RUN=0 ../.venv/bin/python run.py
 ```
+
+`backend/requirements.lock.txt` remains the reproducible backend-only dependency set.
+The root `requirements.txt` installs that backend set plus the notebook/tooling extras
+used elsewhere in the repo, so the project can run from a single shared `.venv`.
 
 Server runs at http://localhost:5001 by default.
 

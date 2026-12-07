@@ -4,10 +4,10 @@ StatTracker is a fast and intuitive tool for exploring NBA data directly within 
 
 ![NBA API](https://img.shields.io/badge/API-NBA-orange?logo=nba&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Notebook-Jupyter-F37626?logo=jupyter&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.9-blue?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
 
 ## 🧰 Requirements
-- Python 3.9+
+- Python 3.11+
 - pandas, matplotlib, requests, python-dotenv
 - Jupyter (Lab or Notebook)
 
@@ -37,11 +37,15 @@ StatTracker is a fast and intuitive tool for exploring NBA data directly within 
 ## ⚙️ Setup
 1. Clone this repository. <pre>git clone https://github.com/yourusername/stattracker.git</pre>
 
-2. Navigate to the root directory and install dependencies. <pre>pip install -r requirements.txt</pre>
+2. Navigate to the root directory, create the shared virtualenv, and install dependencies. <pre>python3.11 -m venv .venv
+.venv/bin/pip install -r requirements.txt</pre>
 
 3. Launch the application in VSCode from the root directory. <pre>code .</pre>
 
 5. Rename the provided `.env.example` module to `.env`.
+
+The root `.venv` is the only project virtualenv. It is shared by the notebook tooling,
+the Flask backend, and the frontend dev scripts that launch the backend.
 
 4. Create a new Jupyter notebook in the root directory, or rename the example provided. <pre>example.ipynb</pre>
 
