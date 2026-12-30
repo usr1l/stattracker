@@ -87,4 +87,10 @@ logs[["GAME_DATE", "MATCHUP", "PTS", "REB", "AST"]]
 
 The included player directory and historical CSV files work offline. Retrieving additional statistics requires internet access through [nba_api](https://github.com/swar/nba_api).
 
-The `main` branch contains the notebooks and analysis helpers. For the React dashboard, Flask API, and daily NBA scoreboard, use the [dashboard setup on the dev branch](https://github.com/usr1l/stattracker/blob/dev/README.md).
+## Dashboard
+
+A web dashboard is currently under development using React and Flask.
+
+The dashboard supports daily NBA scores, individual game details, and automatic score updates.
+
+See the [development branch](https://github.com/usr1l/stattracker/tree/dev) for installation instructions.
