@@ -21,9 +21,9 @@ StatTracker includes historical datasets for offline analysis and retrieves addi
 - Compare multiple players across shared games.
 - Visualize statistics with charts and tables.
 
-## Open a notebook
+## Getting started
 
-From a terminal with Python 3.9 available, run:
+Install Python 3.9 and Git.
 
 ```bash
 git clone https://github.com/usr1l/stattracker.git
@@ -32,7 +32,7 @@ python3.9 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-Open [nba.ipynb](nba.ipynb) in a notebook editor, select `.venv` as the kernel, and run cells from the repository root. The import below reads the included CSV. Lookups use a case-insensitive substring and return the first match, so use the player's full name.
+Open [nba.ipynb](https://github.com/usr1l/stattracker/blob/main/nba.ipynb) in Jupyter or VS Code and select `.venv` as your Python environment.
 
 ```python
 from app import nba_players, nba_statistics, nba_charts
