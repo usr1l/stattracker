@@ -94,3 +94,12 @@ A web dashboard is currently under development using React and Flask.
 The dashboard supports daily NBA scores, individual game details, and automatic score updates.
 
 See the [development branch](https://github.com/usr1l/stattracker/tree/dev) for installation instructions.
+
+## Built with
+
+- Python
+- pandas
+- NumPy
+- Matplotlib
+- Jupyter Notebook
+- nba_api
