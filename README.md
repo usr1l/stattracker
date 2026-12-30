@@ -1,12 +1,29 @@
 # StatTracker
 
-Explore NBA player game logs in a Python notebook. Look up a player by name, choose a season, then use the returned pandas data to compare scoring, rebounds, and assists. The included player directory works offline. Game logs and career statistics come from NBA Stats through `nba_api`.
+StatTracker is a Python-based NBA statistics and analysis toolkit for exploring player performance, comparing historical game data, and identifying trends across seasons.
 
-The `main` branch contains the notebooks and analysis helpers. For the React dashboard, Flask API, and daily NBA scoreboard, use the [dashboard setup on the dev branch](https://github.com/usr1l/stattracker/blob/dev/README.md).
+Analyze individual players or compare multiple players across games they played together. Filter performances by opponent, season, home or away games, and specific statistical thresholds.
 
-## Open a notebook
+Explore questions such as how frequently a player records a double-double, how their scoring changes against a particular opponent, or how often two teammates reach a combined scoring total.
 
-From a terminal with Python 3.9 available, run:
+Use interactive Jupyter notebooks to customize your analysis, calculate historical frequencies, and visualize results through charts and tables.
+
+StatTracker includes historical datasets for offline analysis and retrieves additional player statistics directly from NBA Stats through [nba_api](https://github.com/swar/nba_api).
+
+![Luka Dončić game-by-game statistics](https://raw.githubusercontent.com/usr1l/stattracker/main/readme/bar.png)
+
+## Features
+
+- Search for NBA players by name.
+- Retrieve career statistics and individual game logs.
+- Filter performances by season, opponent, and location.
+- Analyze scoring, rebounds, assists, steals, and blocks.
+- Compare multiple players across shared games.
+- Visualize statistics with charts and tables.
+
+## Getting started
+
+Install Python 3.9 and Git.
 
 ```bash
 git clone https://github.com/usr1l/stattracker.git
@@ -15,32 +32,74 @@ python3.9 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-Open [nba.ipynb](nba.ipynb) in a notebook editor, select `.venv` as the kernel, and run cells from the repository root. The import below reads the included CSV. Lookups use a case-insensitive substring and return the first match, so use the player's full name.
+Open [nba.ipynb](https://github.com/usr1l/stattracker/blob/main/nba.ipynb) in Jupyter or VS Code and select `.venv` as your Python environment.
+
+## Example analysis
+
+How often did Luka Dončić score at least 30 points in his final 10 games of the 2024 NBA playoffs?
+
+Run the following example using the included historical data.
 
 ```python
-from app import nba_players, nba_statistics, nba_charts
+import pandas as pd
+from app import nba_analysis
+
+games = pd.read_csv("players_csv/mavericks/luka.csv").head(10)
+
+_, count, total, _ = nba_analysis.get_cats_probability(
+    games, pts=30
+)
+
+print(f"{count} of {total} games")
+```
+
+Output
+
+```text
+6 of 10 games
+```
+
+Add a minimum of 10 rebounds by changing the filter.
+
+```python
+nba_analysis.get_cats_probability(games, pts=30, reb=10)
+```
+
+Dončić recorded at least 30 points and 10 rebounds in four of those games.
+
+## Retrieving player statistics
+
+Look up a player and retrieve their game logs for a specific season.
+
+```python
+from app import nba_players, nba_statistics
 
 player_id = nba_players.get_id_by_player_name("LeBron James")
-print(player_id)  # 2544
-```
 
-To chart ten games from a specific season, run the following with network access:
-
-```python
 logs = nba_statistics.get_player_statistics(
-    player_id, seasons=["2023-24"], num_games=10
+    player_id,
+    seasons=["2023-24"],
+    num_games=10
 )
-nba_charts.plot_game_logs_barchart(
-    logs, cats=["PTS", "REB", "AST"], title="LeBron James: 2023-24"
-)
+
+logs[["GAME_DATE", "MATCHUP", "PTS", "REB", "AST"]]
 ```
 
-![Example chart comparing points, rebounds, and assists by game](readme/bar.png)
+The included player directory and historical CSV files work offline. Retrieving additional statistics requires internet access through [nba_api](https://github.com/swar/nba_api).
 
-## Explore the data
+## Dashboard
 
-- Refresh the local player directory by calling `get_players.get_nba_players_csv()` from the project root. This replaces [the saved player list](players_csv/nba_players.csv).
-- Retrieve career totals with `nba_statistics.get_player_career_stats(player_id)`. The [statistics module](get_statistics.py) also supports filtering logs by opponent, venue, and stat thresholds.
-- Compare two players in games they both played with `nba_analysis.get_probability_table_combos([logs_a, logs_b])`, after importing `nba_analysis` from `app`. Each percentage describes the selected historical games. See the [analysis methods](analyze_tables.py).
+A web dashboard is currently under development using React and Flask.
 
-![Example table of historical combined-stat frequencies](readme/image.png)
+The dashboard supports daily NBA scores, individual game details, and automatic score updates.
+
+See the [development branch](https://github.com/usr1l/stattracker/tree/dev) for installation instructions.
+
+## Built with
+
+- Python
+- pandas
+- NumPy
+- Matplotlib
+- Jupyter Notebook
+- nba_api
