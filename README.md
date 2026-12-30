@@ -34,6 +34,39 @@ python3.9 -m venv .venv
 
 Open [nba.ipynb](https://github.com/usr1l/stattracker/blob/main/nba.ipynb) in Jupyter or VS Code and select `.venv` as your Python environment.
 
+## Example analysis
+
+How often did Luka Dončić score at least 30 points in his final 10 games of the 2024 NBA playoffs?
+
+Run the following example using the included historical data.
+
+```python
+import pandas as pd
+from app import nba_analysis
+
+games = pd.read_csv("players_csv/mavericks/luka.csv").head(10)
+
+_, count, total, _ = nba_analysis.get_cats_probability(
+    games, pts=30
+)
+
+print(f"{count} of {total} games")
+```
+
+Output
+
+```text
+6 of 10 games
+```
+
+Add a minimum of 10 rebounds by changing the filter.
+
+```python
+nba_analysis.get_cats_probability(games, pts=30, reb=10)
+```
+
+Dončić recorded at least 30 points and 10 rebounds in four of those games.
+
 ```python
 from app import nba_players, nba_statistics, nba_charts
 
