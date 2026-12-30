@@ -67,22 +67,24 @@ nba_analysis.get_cats_probability(games, pts=30, reb=10)
 
 Dončić recorded at least 30 points and 10 rebounds in four of those games.
 
+## Retrieving player statistics
+
+Look up a player and retrieve their game logs for a specific season.
+
 ```python
-from app import nba_players, nba_statistics, nba_charts
+from app import nba_players, nba_statistics
 
 player_id = nba_players.get_id_by_player_name("LeBron James")
-print(player_id)  # 2544
-```
 
-To chart ten games from a specific season, run the following with network access:
-
-```python
 logs = nba_statistics.get_player_statistics(
-    player_id, seasons=["2023-24"], num_games=10
+    player_id,
+    seasons=["2023-24"],
+    num_games=10
 )
-nba_charts.plot_game_logs_barchart(
-    logs, cats=["PTS", "REB", "AST"], title="LeBron James: 2023-24"
-)
+
+logs[["GAME_DATE", "MATCHUP", "PTS", "REB", "AST"]]
 ```
+
+The included player directory and historical CSV files work offline. Retrieving additional statistics requires internet access through [nba_api](https://github.com/swar/nba_api).
 
 The `main` branch contains the notebooks and analysis helpers. For the React dashboard, Flask API, and daily NBA scoreboard, use the [dashboard setup on the dev branch](https://github.com/usr1l/stattracker/blob/dev/README.md).
