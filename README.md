@@ -1,6 +1,16 @@
 # StatTracker
 
-Explore NBA player game logs in a Python notebook. Look up a player by name, choose a season, then use the returned pandas data to compare scoring, rebounds, and assists. The included player directory works offline. Game logs and career statistics come from NBA Stats through `nba_api`.
+StatTracker is a Python-based NBA statistics and analysis toolkit for exploring player performance, comparing historical game data, and identifying trends across seasons.
+
+Analyze individual players or compare multiple players across games they played together. Filter performances by opponent, season, home or away games, and specific statistical thresholds.
+
+Explore questions such as how frequently a player records a double-double, how their scoring changes against a particular opponent, or how often two teammates reach a combined scoring total.
+
+Use interactive Jupyter notebooks to customize your analysis, calculate historical frequencies, and visualize results through charts and tables.
+
+StatTracker includes historical datasets for offline analysis and retrieves additional player statistics directly from NBA Stats through [nba_api](https://github.com/swar/nba_api).
+
+![Luka Dončić game-by-game statistics](https://raw.githubusercontent.com/usr1l/stattracker/main/readme/bar.png)
 
 The `main` branch contains the notebooks and analysis helpers. For the React dashboard, Flask API, and daily NBA scoreboard, use the [dashboard setup on the dev branch](https://github.com/usr1l/stattracker/blob/dev/README.md).
 
@@ -34,8 +44,6 @@ nba_charts.plot_game_logs_barchart(
     logs, cats=["PTS", "REB", "AST"], title="LeBron James: 2023-24"
 )
 ```
-
-![Example chart comparing points, rebounds, and assists by game](readme/bar.png)
 
 ## Explore the data
 
