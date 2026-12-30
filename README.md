@@ -12,7 +12,14 @@ StatTracker includes historical datasets for offline analysis and retrieves addi
 
 ![Luka Dončić game-by-game statistics](https://raw.githubusercontent.com/usr1l/stattracker/main/readme/bar.png)
 
-The `main` branch contains the notebooks and analysis helpers. For the React dashboard, Flask API, and daily NBA scoreboard, use the [dashboard setup on the dev branch](https://github.com/usr1l/stattracker/blob/dev/README.md).
+## Features
+
+- Search for NBA players by name.
+- Retrieve career statistics and individual game logs.
+- Filter performances by season, opponent, and location.
+- Analyze scoring, rebounds, assists, steals, and blocks.
+- Compare multiple players across shared games.
+- Visualize statistics with charts and tables.
 
 ## Open a notebook
 
@@ -45,10 +52,4 @@ nba_charts.plot_game_logs_barchart(
 )
 ```
 
-## Explore the data
-
-- Refresh the local player directory by calling `get_players.get_nba_players_csv()` from the project root. This replaces [the saved player list](players_csv/nba_players.csv).
-- Retrieve career totals with `nba_statistics.get_player_career_stats(player_id)`. The [statistics module](get_statistics.py) also supports filtering logs by opponent, venue, and stat thresholds.
-- Compare two players in games they both played with `nba_analysis.get_probability_table_combos([logs_a, logs_b])`, after importing `nba_analysis` from `app`. Each percentage describes the selected historical games. See the [analysis methods](analyze_tables.py).
-
-![Example table of historical combined-stat frequencies](readme/image.png)
+The `main` branch contains the notebooks and analysis helpers. For the React dashboard, Flask API, and daily NBA scoreboard, use the [dashboard setup on the dev branch](https://github.com/usr1l/stattracker/blob/dev/README.md).
